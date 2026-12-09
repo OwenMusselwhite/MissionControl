@@ -5,8 +5,12 @@
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>
-        Mission Control
-        Mission Control is a space expedition tracking system that manages planetary missions and crew members. Users can track mission destinations, launch dates, mission     status, and astronaut assignments.e</a>.
+        Mission Control is a space expedition tracking system that manages planetary missions and crew members.
+        Users can track mission destinations, launch dates, mission status, and astronaut assignments.
 
     </p>
+    <div class="mt-4">
+        <a class="btn btn-primary me-2" asp-controller="Missions" asp-action="Index">View Missions</a>
+        <a class="btn btn-primary" asp-controller="CrewMembers" asp-action="Index">View Crew Members</a>
+    </div>
 </div>

@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using MissionControl.Models;
 using MissionControl.Data;
@@ -38,6 +39,7 @@ public class MissionsController : Controller
     }
 
     // GET: MISSIONS/Create
+    [Authorize]
     public IActionResult Create()
     {
         return View();
@@ -47,6 +49,7 @@ public class MissionsController : Controller
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
+    [Authorize]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("MissionId,MissionName,DestinationPlanet,LaunchDate,MissionStatus,CrewMembers")] Mission mission)
     {
@@ -60,6 +63,7 @@ public class MissionsController : Controller
     }
 
     // GET: MISSIONS/Edit/5
+    [Authorize]
     public async Task<IActionResult> Edit(int? missionid)
     {
         if (missionid == null)
@@ -79,6 +83,7 @@ public class MissionsController : Controller
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
+    [Authorize]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? missionid, [Bind("MissionId,MissionName,DestinationPlanet,LaunchDate,MissionStatus,CrewMembers")] Mission mission)
     {
@@ -111,6 +116,7 @@ public class MissionsController : Controller
     }
 
     // GET: MISSIONS/Delete/5
+    [Authorize]
     public async Task<IActionResult> Delete(int? missionid)
     {
         if (missionid == null)
@@ -130,6 +136,7 @@ public class MissionsController : Controller
 
     // POST: MISSIONS/Delete/5
     [HttpPost, ActionName("Delete")]
+    [Authorize]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? missionid)
     {
