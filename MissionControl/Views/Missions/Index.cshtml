@@ -4,7 +4,11 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <p class="text-uppercase text-muted mb-1">Flight Operations</p>
+        <h1 class="section-heading mb-0">Mission Log</h1>
+    </div>
 
 @if (User.Identity?.IsAuthenticated == true)
 {
@@ -12,6 +16,7 @@
         <a asp-action="Create">Create New</a>
     </p>
 }
+<div class="data-panel">
 <table class="table">
     <thead>
         <tr>
@@ -68,3 +73,4 @@
 }
     </tbody>
 </table>
+</div>
