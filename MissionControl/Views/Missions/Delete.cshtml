@@ -52,6 +52,7 @@
     </dl>
     <form asp-action="Delete">
         <input type="hidden" asp-for="MissionId" />
+        <input type="hidden" name="missionid" value="@Model.MissionId" />
         <input type="submit" value="Delete" class="btn btn-danger" /> |
         <a asp-action="Index">Back to List</a>
     </form>

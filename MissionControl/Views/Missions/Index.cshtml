@@ -59,14 +59,14 @@
             <td>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <a asp-action="Edit" asp-route-id="@item.MissionId">Edit</a>
+                    <a asp-action="Edit" asp-route-missionid="@item.MissionId">Edit</a>
                     <text> | </text>
                 }
-                <a asp-action="Details" asp-route-id="@item.MissionId">Details</a>
+                <a asp-action="Details" asp-route-missionid="@item.MissionId">Details</a>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <text> | </text>
-                    <a asp-action="Delete" asp-route-id="@item.MissionId">Delete</a>
+                    <a asp-action="Delete" asp-route-missionid="@item.MissionId">Delete</a>
                 }
             </td>
         </tr>
