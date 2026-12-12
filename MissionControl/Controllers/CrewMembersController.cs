@@ -21,6 +21,7 @@ public class CrewMembersController : Controller
     }
 
     // GET: CREWMEMBERS/Details/5
+    [Authorize(Policy = "ProfessorOnly")]
     public async Task<IActionResult> Details(int? crewmemberid)
     {
         if (crewmemberid == null)
@@ -39,7 +40,7 @@ public class CrewMembersController : Controller
     }
 
     // GET: CREWMEMBERS/Create
-    [Authorize]
+    [Authorize(Policy = "ProfessorOnly")]
     public IActionResult Create()
     {
         return View();
@@ -49,7 +50,7 @@ public class CrewMembersController : Controller
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
-    [Authorize]
+    [Authorize(Policy = "ProfessorOnly")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("CrewMemberId,FirstName,LastName,Role,ExperienceYears,MissionId,Mission")] CrewMember crewmember)
     {
@@ -63,7 +64,7 @@ public class CrewMembersController : Controller
     }
 
     // GET: CREWMEMBERS/Edit/5
-    [Authorize]
+    [Authorize(Policy = "ProfessorOnly")]
     public async Task<IActionResult> Edit(int? crewmemberid)
     {
         if (crewmemberid == null)
@@ -83,7 +84,7 @@ public class CrewMembersController : Controller
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
-    [Authorize]
+    [Authorize(Policy = "ProfessorOnly")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? crewmemberid, [Bind("CrewMemberId,FirstName,LastName,Role,ExperienceYears,MissionId,Mission")] CrewMember crewmember)
     {
@@ -116,7 +117,7 @@ public class CrewMembersController : Controller
     }
 
     // GET: CREWMEMBERS/Delete/5
-    [Authorize]
+    [Authorize(Policy = "ProfessorOnly")]
     public async Task<IActionResult> Delete(int? crewmemberid)
     {
         if (crewmemberid == null)
@@ -136,7 +137,7 @@ public class CrewMembersController : Controller
 
     // POST: CREWMEMBERS/Delete/5
     [HttpPost, ActionName("Delete")]
-    [Authorize]
+    [Authorize(Policy = "ProfessorOnly")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? crewmemberid)
     {

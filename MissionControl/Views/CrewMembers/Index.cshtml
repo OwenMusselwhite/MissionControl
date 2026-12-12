@@ -10,7 +10,7 @@
         <h1 class="section-heading mb-0">Crew Roster</h1>
     </div>
 
-@if (User.Identity?.IsAuthenticated == true)
+@if (User.Identity?.Name == "prof@gc.ca")
 {
     <p>
         <a asp-action="Create">Create New</a>
@@ -63,14 +63,14 @@
                 @Html.DisplayFor(model => item.Mission)
             </td>
             <td>
-                @if (User.Identity?.IsAuthenticated == true)
+                @if (User.Identity?.Name == "prof@gc.ca")
                 {
                     <a asp-action="Edit" asp-route-crewmemberid="@item.CrewMemberId">Edit</a>
                     <text> | </text>
                 }
-                <a asp-action="Details" asp-route-crewmemberid="@item.CrewMemberId">Details</a>
-                @if (User.Identity?.IsAuthenticated == true)
+                @if (User.Identity?.Name == "prof@gc.ca")
                 {
+                    <a asp-action="Details" asp-route-crewmemberid="@item.CrewMemberId">Details</a>
                     <text> | </text>
                     <a asp-action="Delete" asp-route-crewmemberid="@item.CrewMemberId">Delete</a>
                 }
